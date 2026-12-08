@@ -29,13 +29,15 @@ test_sol_nondense = TestSolution(appxsol_nondense)
         @test :final in keys(appxsol.errors)
         @test :l2 in keys(appxsol.errors)
         @test :l∞ in keys(appxsol.errors)
+        @test !(:L2 in keys(appxsol.errors))
 
         appxsol = appxtrue(sol, test_sol_nondense)
         @test appxsol.errors isa Dict
         @test :final in keys(appxsol.errors)
-        @test :l2 in keys(appxsol.errors)
-        @test :l∞ in keys(appxsol.errors)
+        @test !(:l2 in keys(appxsol.errors))
+        @test !(:l∞ in keys(appxsol.errors))
     end
+    @test test_sol.dense
 end
 
 @testset "WorkPrecision" begin
