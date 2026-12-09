@@ -30,9 +30,12 @@ function DiffEqDevTools.appxtrue(
     ref::TestSolution;
     kwargs...,
 )
-    ref.dense = sol.dense
+    if isnothing(ref.u) && ref.interp isa SciMLBase.AbstractODESolution
+        return DiffEqDevTools.appxtrue(sol, ref.interp; kwargs...)
+    end
+    ref = typeof(ref)(ref.t, ref.u, ref.interp, ref.dense && sol.dense, ref.retcode)
     out = DiffEqDevTools.appxtrue(mean(sol), ref; kwargs...)
-    out = _add_prob_errors!(out, sol, ref.interp)
+    out = _add_prob_errors!(out, sol, ref)
     return out
 end
 
